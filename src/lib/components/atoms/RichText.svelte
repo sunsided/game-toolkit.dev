@@ -7,6 +7,8 @@
 	const parts = $derived(parse(text));
 </script>
 
-{#each parts as part, i (i)}{#if part.kind === 'code'}<code>{part.value}</code
-		>{:else if part.kind === 'link'}<a href={part.href}>{part.value}</a
-		>{:else}{part.value}{/if}{/each}
+{#each parts as part, i (i)}{#if part.kind === 'code'}<code>
+			{part.value}
+		</code>{:else if part.kind === 'link'}<a href={part.href}>
+			{part.value}
+		</a>{:else}{part.value}{/if}{/each}

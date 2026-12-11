@@ -18,9 +18,9 @@
 {#if rest.href !== undefined}
 	<a class="button {variant} {size}" {...rest as HTMLAnchorAttributes}>{@render children()}</a>
 {:else}
-	<button class="button {variant} {size}" type="button" {...rest as HTMLButtonAttributes}
-		>{@render children()}</button
-	>
+	<button class="button {variant} {size}" type="button" {...rest as HTMLButtonAttributes}>
+		{@render children()}
+	</button>
 {/if}
 
 <style>

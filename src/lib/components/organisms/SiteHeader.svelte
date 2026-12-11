@@ -19,14 +19,17 @@
 		</a>
 		<nav aria-label="Site">
 			{#each nav as item (item.label)}
-				<a href={item.href} aria-current={item.id && page.route.id === item.id ? 'page' : undefined}
-					>{item.label}</a
+				<a
+					href={item.href}
+					aria-current={item.id && page.route.id === item.id ? 'page' : undefined}
 				>
+					{item.label}
+				</a>
 			{/each}
 			<a class="hide-s" href={LINKS.guide}>Guide</a>
-			<a class="icon" href={LINKS.github} aria-label="game-toolkit on GitHub" title="GitHub"
-				><GithubMark /></a
-			>
+			<a class="icon" href={LINKS.github} aria-label="game-toolkit on GitHub" title="GitHub">
+				<GithubMark />
+			</a>
 		</nav>
 	</div>
 </header>
