@@ -655,6 +655,22 @@ export const DEMOS: Demo[] = [
 		]
 	},
 	{
+		slug: 'lit-scene',
+		project: 'game-toolkit',
+		title: 'A lit scene',
+		blurb:
+			'Pillars in a ring of grass under two coloured lamps brighter than white, every light casting shadows, with ground mist, bloom and an ACES tonemap in an HDR target. The grass is one mesh whose own WGSL bends it in the wind.',
+		build: { package: 'ex_20_lit_scene', bin: '20_lit_scene' },
+		code: ['examples/20_lit_scene/src/main.rs'],
+		canvas: 'game',
+		size: [16, 9],
+		controls: [
+			['E / Q', 'exposure up / down'],
+			['B', 'bloom on/off'],
+			['F', 'fog on/off']
+		]
+	},
+	{
 		slug: 'palette',
 		project: 'game-toolkit',
 		title: 'Indexed colour',
