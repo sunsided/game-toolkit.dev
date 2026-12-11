@@ -152,9 +152,9 @@
 				<p class="error" role="alert">{message}</p>
 			{/if}
 			{#if linkGuide && demo.code?.length}
-				<a class="guide" href={resolve('/play/[demo]', { demo: demo.slug })}
-					>How it’s made: the whole program →</a
-				>
+				<a class="guide" href={resolve('/play/[demo]', { demo: demo.slug })}>
+					How it’s made: the whole program →
+				</a>
 			{/if}
 			{#if showSource && source(demo)}
 				{@const src = source(demo)!}
