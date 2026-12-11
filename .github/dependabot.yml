@@ -18,7 +18,8 @@ updates:
     cooldown:
       default-days: 7
     ignore:
-      # TypeScript 7 does not work with SvelteKit 3 yet.
+      # TypeScript 7 breaks svelte-check 4.7 (it accepts ^5 || ^6 and crashes on 7), and
+      # SvelteKit 3.5 accepts 7 only from 7.1.
       - dependency-name: typescript
         versions: ['>=7']
     groups:
