@@ -119,9 +119,9 @@ export const PROJECTS: Project[] = [
 			'Implement `init`, `update` and `render`, and ship. A batched 2D painter (sprites, shapes, text, tilemaps, optional vello vectors) and instanced, depth-tested 3D meshes draw into the same frame, so a 3D scene gets a 2D HUD for free. Native and the browser from the same code.',
 		accent: '#c6f24e',
 		repo: GT,
-		pin: { tag: 'v0.11.3', commit: '2d2be5bc08894695ce48f726677987760446c874' },
+		pin: { tag: 'v0.13.0', commit: '0d84d175ed14b8d632520ed558a1636f15b04019' },
 		license: 'EUPL-1.2',
-		install: 'game-toolkit = "0.11"',
+		install: 'game-toolkit = "0.13"',
 		example: `use game_toolkit::prelude::*;
 
 struct Game1;
@@ -176,6 +176,10 @@ fn main() -> Result<()> {
 			{
 				title: 'GPU compute',
 				text: 'WGSL kernels over a grid, ping-pong storage buffers, a readback ring that never blocks, storage textures you draw like sprites, and a submitter that keeps simulations off the frame. Behind the `compute` feature.'
+			},
+			{
+				title: 'Lit 3D',
+				text: 'Ambient, directional and point lights that cast shadows, height fog, HDR with bloom and an ACES tonemap, and materials with your own WGSL for the meshes: wind-bent grass, glowing glass.'
 			},
 			{
 				title: 'Post and palettes',
@@ -644,7 +648,11 @@ export const DEMOS: Demo[] = [
 			'Three depth-tested cubes under a perspective camera, a 2D HUD drawn into the same frame.',
 		build: { package: 'ex_07_3d', bin: '07_3d' },
 		code: ['examples/07_3d/src/main.rs'],
-		size: [3, 2]
+		size: [3, 2],
+		controls: [
+			['O', 'perspective ↔ orthographic'],
+			['L', 'lamp and fog']
+		]
 	},
 	{
 		slug: 'palette',
