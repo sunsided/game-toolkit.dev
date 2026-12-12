@@ -168,6 +168,17 @@ function page(d: Demo, p: Project) {
 </head>
 <body>
 ${canvas}
+<script>
+	// Toolkit games ask for the fast GPU. On some dual-GPU laptops Chrome can't present from it:
+	// the device is lost and the canvas stays black (sunsided/game-toolkit#157). Done here and
+	// not in each demo, because prebuilt games and older pins can't choose. The demos are light.
+	if (navigator.gpu) {
+		const request = GPU.prototype.requestAdapter;
+		GPU.prototype.requestAdapter = function (options) {
+			return request.call(this, { ...options, powerPreference: 'low-power' });
+		};
+	}
+</script>
 <script type="module">
 	import init from './${demoFiles(d).module}';
 	const fail = (message) => {
