@@ -675,6 +675,23 @@ export const DEMOS: Demo[] = [
 		]
 	},
 	{
+		slug: 'noneuclidean',
+		project: 'game-toolkit',
+		title: 'A building that cannot be built',
+		blurb:
+			'A tunnel 40 m long one way and 3 m back, stairs down to the balcony they started on, a room that takes two laps to come round, and a model of the building that is the building. Every doorway is a scene view, and one shader draws it all as a ruled technical drawing.',
+		build: { package: 'ex_21_noneuclidean', bin: '21_noneuclidean' },
+		code: ['examples/21_noneuclidean/src/main.rs'],
+		canvas: 'game',
+		size: [16, 9],
+		controls: [
+			['W A S D / arrows', 'walk and turn'],
+			['Shift', 'run'],
+			['Click', 'capture the mouse'],
+			['Esc', 'free the mouse']
+		]
+	},
+	{
 		slug: 'palette',
 		project: 'game-toolkit',
 		title: 'Indexed colour',
