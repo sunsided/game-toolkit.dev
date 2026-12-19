@@ -731,36 +731,80 @@ export const DEMOS: Demo[] = [
 ];
 
 /**
- * Related crates by the same author, outside the toolkit: a line each on the home page, with
- * GitHub and crates.io links. No pages, pins or demos; `try` links a version to use online.
+ * Related crates and games by the same author, outside the toolkit: a line each on the home
+ * page, with GitHub and, once published, crates.io links. No pages, pins or demos; `try`
+ * links a version to use online.
  */
 export interface Mention {
-	/** The crate's name on crates.io. */
-	crate: string;
+	/** The crate's name, on crates.io if `published`. */
+	name: string;
 	repo: string;
 	tagline: string;
 	try?: string;
+	published: boolean;
 }
 
 export const MENTIONS: Mention[] = [
 	{
-		crate: 'sillyecs',
+		name: 'sillyecs',
 		repo: 'sunsided/sillyecs',
 		tagline:
-			'A zero-overhead archetype ECS, generated and scheduled at compile time from a YAML schema. The toolkit’s `ecs` feature builds on it.'
+			'A zero-overhead archetype ECS, generated and scheduled at compile time from a YAML schema. The toolkit’s `ecs` feature builds on it.',
+		published: true
 	},
 	{
-		crate: 'dramaturge',
+		name: 'dramaturge',
 		repo: 'sunsided/dramaturge',
 		tagline:
-			'Branching dialogue, character memory and narrative state, as pure data for any engine: facts, conditions, memories and consequences.'
+			'Branching dialogue, character memory and narrative state, as pure data for any engine: facts, conditions, memories and consequences.',
+		published: true
 	},
 	{
-		crate: 'loremaster',
+		name: 'loremaster',
 		repo: 'sunsided/loremaster',
 		tagline:
 			'A runtime for interactive fiction and graphical adventures on dramaturge, with live editing and playtesting: every text comes from the world state, and you see when it shows and why.',
-		try: 'https://sunsided.github.io/loremaster/'
+		try: 'https://sunsided.github.io/loremaster/',
+		published: true
+	},
+	{
+		name: 'game-toolkit-vulkanizer',
+		repo: 'sunsided/game-toolkit-vulkanizer',
+		tagline:
+			'A GPU-driven renderer for the toolkit, ported from milkru’s vulkanizer: meshlets, mesh LODs, frustum and two-pass occlusion culling on the GPU with indirect-count draws, and an optional mesh-shader pipeline.',
+		published: false
+	},
+	{
+		name: 'fauna',
+		repo: 'sunsided/fauna',
+		tagline:
+			'Trees, bushes, flowers, grass, climbers, moss, mushrooms and cacti from a seed, for toolkit games. The same seed always grows the same plant.',
+		try: 'https://sunsided.github.io/fauna/',
+		published: false
+	},
+	{
+		name: 'buildings',
+		repo: 'sunsided/buildings',
+		tagline:
+			'Microdistrict: socialist-era apartment blocks in pixel-art 3D from a type and a house number, with stairwells, lifts and flats to walk through, or an endless city of them at night.',
+		try: 'https://sunsided.github.io/buildings/',
+		published: false
+	},
+	{
+		name: 'window-shader',
+		repo: 'sunsided/window-shader',
+		tagline:
+			'Interior mapping on the toolkit: flat facades whose every window shows a furnished room with depth and parallax, from any angle.',
+		try: 'https://sunsided.github.io/window-shader/',
+		published: false
+	},
+	{
+		name: 'shader-playground',
+		repo: 'sunsided/shader-playground',
+		tagline:
+			'A gallery of WGSL backgrounds and post effects to browse, chain and edit live. Each is a plain `ShaderEffect` body that drops into a game unchanged.',
+		try: 'https://sunsided.github.io/shader-playground/',
+		published: false
 	}
 ];
 
@@ -813,9 +857,9 @@ export function problems(): string[] {
 		for (const m of p.gallery ?? []) if (!PATH.test(m.path)) out.push(`${p.slug}: ${m.path}`);
 	}
 	for (const m of MENTIONS) {
-		if (!NAME.test(m.crate)) out.push(`mention "${m.crate}"`);
-		if (!REPO.test(m.repo)) out.push(`${m.crate}: repo "${m.repo}"`);
-		if (m.try && !m.try.startsWith('https://')) out.push(`${m.crate}: try "${m.try}"`);
+		if (!NAME.test(m.name)) out.push(`mention "${m.name}"`);
+		if (!REPO.test(m.repo)) out.push(`${m.name}: repo "${m.repo}"`);
+		if (m.try && !m.try.startsWith('https://')) out.push(`${m.name}: try "${m.try}"`);
 	}
 	const demos = new Set<string>();
 	for (const d of DEMOS) {

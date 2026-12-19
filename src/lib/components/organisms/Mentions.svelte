@@ -1,4 +1,4 @@
-<!-- Related crates outside the toolkit: a line each, with where to find them. -->
+<!-- Related crates and games outside the toolkit: a line each, with where to find them. -->
 <script lang="ts">
 	import { MENTIONS } from '#lib/registry.js';
 	import GithubMark from '../atoms/GithubMark.svelte';
@@ -6,13 +6,13 @@
 </script>
 
 <ul class="mentions">
-	{#each MENTIONS as m (m.crate)}
+	{#each MENTIONS as m (m.name)}
 		<li>
-			<h3>{m.crate}</h3>
+			<h3>{m.name}</h3>
 			<p><RichText text={m.tagline} /></p>
 			<p class="links">
 				<a href="https://github.com/{m.repo}"><GithubMark size="0.9rem" /> GitHub</a>
-				<a href="https://crates.io/crates/{m.crate}">crates.io</a>
+				{#if m.published}<a href="https://crates.io/crates/{m.name}">crates.io</a>{/if}
 				{#if m.try}<a href={m.try}>Try it in the browser →</a>{/if}
 			</p>
 		</li>
