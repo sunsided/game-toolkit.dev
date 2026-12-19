@@ -795,6 +795,14 @@ export const MENTIONS: Mention[] = [
 		published: false
 	},
 	{
+		name: 'dynamic-lod',
+		repo: 'sunsided/dynamic-lod',
+		tagline:
+			'Level of detail within one mesh, on the toolkit: a Triceratops skeleton in full detail near the camera and coarse far away, without cracks between, with cluster LOD and GPU occlusion culling. Needs WebGPU.',
+		try: 'https://sunsided.github.io/dynamic-lod/',
+		published: false
+	},
+	{
 		name: 'fauna',
 		repo: 'sunsided/fauna',
 		tagline:
