@@ -119,9 +119,9 @@ export const PROJECTS: Project[] = [
 			'Implement `init`, `update` and `render`, and ship. A batched 2D painter (sprites, shapes, text, tilemaps, optional vello vectors) and instanced, depth-tested 3D meshes draw into the same frame, so a 3D scene gets a 2D HUD for free. Native and the browser from the same code.',
 		accent: '#c6f24e',
 		repo: GT,
-		pin: { tag: 'v0.13.0', commit: '0d84d175ed14b8d632520ed558a1636f15b04019' },
-		license: 'EUPL-1.2',
-		install: 'game-toolkit = "0.13"',
+		pin: { tag: 'v0.19.0', commit: '6e51583e3aafc5171e72b9b313ba9b36216aedcf' },
+		license: 'EUPL-1.2 OR MIT OR Apache-2.0',
+		install: 'game-toolkit = "0.19"',
 		example: `use game_toolkit::prelude::*;
 
 struct Game1;
@@ -167,7 +167,7 @@ fn main() -> Result<()> {
 			},
 			{
 				title: 'Pull only what you use',
-				text: 'Core, gfx, input, audio, assets, Aseprite, ECS, egui overlays and GPU compute are separate crates behind one umbrella and its features.'
+				text: 'Core, gfx, input, audio, assets, Aseprite, glTF, ECS, egui overlays and GPU compute are separate crates behind one umbrella and its features.'
 			},
 			{
 				title: 'Jam templates',
@@ -179,7 +179,11 @@ fn main() -> Result<()> {
 			},
 			{
 				title: 'Lit 3D',
-				text: 'Ambient, directional and point lights that cast shadows, height fog, HDR with bloom and an ACES tonemap, and materials with your own WGSL for the meshes: wind-bent grass, glowing glass.'
+				text: 'Ambient, directional, point and spot lights that cast shadows, cascades for the sun, hundreds of clustered lamps, a sky, height fog, HDR with bloom and an ACES tonemap, and materials with your own WGSL for the meshes: wind-bent grass, glowing glass.'
+			},
+			{
+				title: 'Models, portals, picking',
+				text: 'glTF models with their textures, normal maps, skins and animations. Scene views draw the world from a second camera, for portals, mirrors and monitors. Billboards, 3D lines, and a ray under the mouse.'
 			},
 			{
 				title: 'Post and palettes',
