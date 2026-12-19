@@ -653,6 +653,10 @@ export const DEMOS: Demo[] = [
 		build: { package: 'ex_07_3d', bin: '07_3d' },
 		code: ['examples/07_3d/src/main.rs'],
 		size: [3, 2],
+		poster: {
+			path: 'docs/screenshots/07_3d.png',
+			alt: 'A red, a green and a blue cube turned at different angles on a dark ground, with the HUD text above them'
+		},
 		controls: [
 			['O', 'perspective ↔ orthographic'],
 			['L', 'lamp and fog']
@@ -668,6 +672,10 @@ export const DEMOS: Demo[] = [
 		code: ['examples/20_lit_scene/src/main.rs'],
 		canvas: 'game',
 		size: [16, 9],
+		poster: {
+			path: 'docs/screenshots/20_lit_scene.png',
+			alt: 'A ring of standing stones in dark grass at night, lit warm orange by a glowing lamp on one side and cold blue on the other'
+		},
 		controls: [
 			['E / Q', 'exposure up / down'],
 			['B', 'bloom on/off'],
@@ -684,6 +692,10 @@ export const DEMOS: Demo[] = [
 		code: ['examples/21_noneuclidean/src/main.rs'],
 		canvas: 'game',
 		size: [16, 9],
+		poster: {
+			path: 'docs/screenshots/21_noneuclidean.png',
+			alt: 'A building drawn as a blueprint on ruled paper: a balcony above three doorways, the middle one opening into a tunnel far deeper than the wall, and a lone gate on the lawn beside it'
+		},
 		controls: [
 			['W A S D / arrows', 'walk and turn'],
 			['Shift', 'run'],
@@ -700,6 +712,10 @@ export const DEMOS: Demo[] = [
 		build: { package: 'ex_19_palette', bin: '19_palette' },
 		code: ['examples/19_palette/src/main.rs'],
 		size: [4, 3],
+		poster: {
+			path: 'docs/screenshots/19_palette.png',
+			alt: 'A dithered pixel-art sky over grass, an orange creature and a blue waterfall between two rock columns, with PAL written in red, yellow and green'
+		},
 		controls: [['Space', 'day ↔ night']]
 	},
 	{
@@ -711,6 +727,10 @@ export const DEMOS: Demo[] = [
 		build: { package: 'ex_16_compute', bin: '16_compute' },
 		code: ['examples/16_compute/src/main.rs', 'examples/16_compute/src/life.wgsl'],
 		size: [16, 10],
+		poster: {
+			path: 'docs/screenshots/16_compute.png',
+			alt: 'Clusters of live cells in cream and fading teal on a dark grid, with the live cell count and the controls in bars above and below'
+		},
 		controls: [
 			['Mouse', 'draw cells'],
 			['R / C', 'reseed / clear'],
